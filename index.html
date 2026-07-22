@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Frete - Ceará</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f9;
+      padding: 12px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .section-header {
+      background-color: #2e7d32;
+      color: #ffffff;
+      text-align: center;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 18px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #444;
+      text-transform: uppercase;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px; /* Evita zoom automático no iOS */
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      background-color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #2e7d32;
+    }
+
+    input[readonly] {
+      background-color: #f0f2f5;
+      color: #1a1a1a;
+      font-weight: 600;
+      border-color: #d1d5db;
+    }
+
+    .owner-highlight {
+      background-color: #1976d2 !important;
+      color: #ffffff !important;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      border: none;
+    }
+
+    .btn-clear {
+      width: 100%;
+      padding: 14px;
+      background-color: #d32f2f;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      border: none;
+      border-radius: 6px;
+      margin-top: 24px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(211, 47, 47, 0.3);
+    }
+
+    .btn-clear:active {
+      background-color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- MUNICÍPIOS CEARA -->
+  <div class="section-header">MUNICÍPIOS CEARA</div>
+  <div class="field-group">
+    <label for="municipio">MUNICÍPIOS</label>
+    <select id="municipio" onchange="calcular()">
+      <option value="0">SELEÇÃO DE MUNICÍPIO...</option>
+    </select>
+  </div>
+
+  <!-- DADOS DA VIAGEM -->
+  <div class="section-header">DADOS DA VIAGEM</div>
+  
+  <div class="field-group">
+    <label for="kmDestino">KM DESTINO</label>
+    <input type="text" id="kmDestino" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="horasViagem">HORAS DE VIAGEM</label>
+    <input type="text" id="horasViagem" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="mediaConsumo">MEDIA DE CONSUMO (KM/L)</label>
+    <input type="number" step="any" id="mediaConsumo" inputmode="decimal" placeholder="0" oninput="calcular()">
+  </div>
+
+  <div class="field-group">
+    <label for="litrosKmIda">LITROS POR KM (IDA)</label>
+    <input type="text" id="litrosKmIda" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="precoDiesel">PREÇO DIESEL S-500 (R$)</label>
+    <input type="number" step="any" id="precoDiesel" inputmode="decimal" placeholder="0.00" oninput="calcular()">
+  </div>
+
+  <div class="field-group">
+    <label for="valorDiesel">VALOR DIESEL S-500</label>
+    <input type="text" id="valorDiesel" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="alimentacao">ALIMENTAÇÃO</label>
+    <input type="text" id="alimentacao" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="agenciamento">AGENCIAMENTO (R$)</label>
+    <input type="number" step="any" id="agenciamento" inputmode="decimal" placeholder="0.00" oninput="calcular()">
+  </div>
+
+  <div class="field-group">
+    <label for="gastosViagem">GASTOS DA VIAGEM</label>
+    <input type="text" id="gastosViagem" readonly>
+  </div>
+
+  <!-- OPERAÇÃO DE TRANSPORTE -->
+  <div class="section-header">OPERAÇÃO DE TRANSPORTE</div>
+
+  <div class="field-group">
+    <label for="distancia">DISTANCIA</label>
+    <input type="text" id="distancia" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="custoCaminhao">CUSTOS DO SEU CAMINHÃO(KM/L RODADO)</label>
+    <input type="number" step="any" id="custoCaminhao" inputmode="decimal" placeholder="0.000" oninput="calcular()">
+  </div>
+
+  <div class="field-group">
+    <label for="ccd">COEFICIENTE DE CUSTO DE DESLOCAMENTO(CCD)</label>
+    <input type="text" id="ccd" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="cc">COEFICIENTE DE CUSTO DE CARGA E DESCARGA (CC)</label>
+    <input type="number" step="any" id="cc" inputmode="decimal" placeholder="0.00" oninput="calcular()">
+  </div>
+
+  <div class="field-group">
+    <label for="valorIda">VALOR DE IDA</label>
+    <input type="text" id="valorIda" readonly>
+  </div>
+
+  <!-- TOTAL DO FRETE -->
+  <div class="section-header">TOTAL DO FRETE</div>
+
+  <div class="field-group">
+    <label for="valorFrete">VALOR DO FRETE</label>
+    <input type="text" id="valorFrete" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="precoKmIda">PREÇO POR KM RODADO(IDA)</label>
+    <input type="text" id="precoKmIda" readonly>
+  </div>
+
+  <!-- PROPRIETÁRIO -->
+  <div class="section-header">PROPRIETÁRIO</div>
+
+  <div class="field-group">
+    <label for="caminhao">CAMINHÃO</label>
+    <input type="text" id="caminhao" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="comissao">COMISSÃO</label>
+    <input type="text" id="comissao" readonly>
+  </div>
+
+  <div class="field-group">
+    <label for="proprietario">PROPRIETÁRIO</label>
+    <input type="text" id="proprietario" class="owner-highlight" readonly>
+  </div>
+
+  <!-- BOTÃO LIMPAR -->
+  <button type="button" class="btn-clear" onclick="limparCampos()">LIMPAR</button>
+
+</div>
+
+<script>
+  // Tabela com todos os municípios e suas respetivas distâncias
+  const municipiosData = {
+    "ABAIARA": 497.0, "ACARAPE": 72.0, "ACARAU": 238.0, "ACOPIARA": 351.0, "AIUABA": 417.0, 
+    "ALCANTARAS": 271.0, "ALTANEIRA": 498.0, "ALTO SANTO": 246.0, "AMONTADA": 175.0, 
+    "ANTONINA DO NORTE": 455.0, "APUIARÉS": 118.0, "AQUIRAZ": 33.6, "ARACATI": 151.0, 
+    "ARACOIABA": 95.7, "ARARENDÁ": 335.0, "ARARIPE": 543.0, "ARATUBA": 154.0, "ARNEIROZ": 385.0, 
+    "ASSARÉ": 474.0, "AURORA": 444.0, "BAIXIO": 413.0, "BANABUIU": 224.0, "BARBALHA": 503.0, 
+    "BARREIRA": 85.0, "BARRO": 451.0, "BARROQUINHA": 388.0, "BATURITE": 113.0, "BEBERIBE": 84.9, 
+    "BELA CRUZ": 238.0, "BOA VIAGEM": 220.0, "BREJO SANTO": 499.0, "CAMOCIM": 357.0, 
+    "CAMPOS SALES": 509.0, "CANINDE": 118.0, "CAPISTRANO": 111.0, "CARIDADE": 98.2, 
+    "CARIRE": 276.0, "CARIRIAÇU": 465.0, "CARIÚS": 400.0, "CARNAUBAL": 327.0, "CASCAVEL": 63.9, 
+    "CATARINA": 405.0, "CATUNDA": 259.0, "CEDRO": 394.0, "CHAVAL": 401.0, "CHORO": 188.0, 
+    "CHOROZINHO": 68.8, "COREAU": 292.0, "CRATEÚS": 350.0, "CRATO": 502.0, "CROATA": 335.0, 
+    "CRUZ": 245.0, "DEP.IRAPUAN PINHEIRO": 331.0, "ERERÉ": 314.0, "EUSEBIO": 24.2, 
+    "FARIAS BRITO": 470.0, "FORQUILHA": 214.0, "FORTIM": 135.0, "FRECHEIRINHA": 296.0, 
+    "GENERAL SAMPAIO": 127.0, "GRAÇA": 315.0, "GRANJA": 328.0, "GRANJEIRO": 444.0, 
+    "GROAIRAS": 262.0, "GUAIUBA": 49.4, "GUARACIABA DO NORTE": 301.0, "GUARAMIRANGA": 106.0, 
+    "HIDROLANDIA": 251.0, "HORIZONTE": 45.5, "IBARETAMA": 141.0, "IBIAPINA": 314.0, 
+    "IBICUITINGA": 194.0, "ICAPUÍ": 204.0, "ICÓ": 359.0, "IGUATU": 365.0, "INDEPENDENCIA": 305.0, 
+    "IPAPORANGA": 353.0, "IPAUMIRIM": 412.0, "IPU": 295.0, "IPUEIRAS": 303.0, "IRACEMA": 284.0, 
+    "IRAUÇUBA": 154.0, "ITAIÇABA": 162.0, "ITAITINGA": 30.4, "ITAPAGÉ": 129.0, "ITAPIPOCA": 135.0, 
+    "ITAPIUNA": 128.0, "ITAREMA": 211.0, "ITATIRA": 213.0, "JAGUARETAMA": 244.0, 
+    "JAGUARIBARA": 227.0, "JAGUARIBE": 293.0, "JAGUARUANA": 193.0, "JARDIM": 540.0, "JATI": 523.0, 
+    "JIJOCA DE JERICOACOARA": 295.0, "JUAZEIRO DO NORTE": 493.0, "JUCÁS": 397.0, 
+    "LAVRAS DA MANGABEIRA": 417.0, "LIMOEIRO DO NORTE": 197.0, "MARACANAU": 23.4, 
+    "MARANGUAPE": 25.9, "MARCO": 229.0, "MARTINÓPOLE": 315.0, "MASSAPÉ": 255.0, "MAURITI": 490.0, 
+    "MERUOCA": 264.0, "MILAGRES": 478.0, "MIRAIMA": 191.0, "MISSÃO VELHA": 505.0, "MOMBAÇA": 304.0, 
+    "MONSENHOR TABOSA": 282.0, "MORADA NOVA": 167.0, "MORAÚJO": 303.0, "MORRINHOS": 215.0, 
+    "MUCAMBO": 294.0, "MULUNGU": 118.0, "NOVA OLINDA": 511.0, "NOVA RUSSAS": 303.0, 
+    "NOVO ORIENTE": 398.0, "OCARA": 101.0, "ORÓS": 340.0, "PACAJUS": 53.5, "PACATUBA": 36.7, 
+    "PACOTI": 102.0, "PACUJA": 306.0, "PALHANO": 155.0, "PALMACIA": 71.1, "PARACURU": 91.9, 
+    "PARAIPABA": 95.0, "PARAMBU": 405.0, "PARAMOTI": 101.0, "PEDRA BRANCA": 263.0, 
+    "PENAFORTE": 543.0, "PENTECOSTE": 91.3, "PEREIRO": 328.0, "PINDORETAMA": 51.3, 
+    "PIQUET CARNEIRO": 296.0, "PIRES FERREIRA": 284.0, "PORANGA": 348.0, "PORTEIRAS": 517.0, 
+    "POTENGI": 513.0, "POTIRETAMA": 282.0, "QUITERIANÓPOLES": 409.0, "QUIXADA": 169.0, 
+    "QUIXELÓ": 341.0, "QUIXERAMOBIM": 212.0, "QUIXERE": 196.0, "REDENÇÃO": 74.5, "RERIUTABA": 276.0, 
+    "RUSSAS": 167.0, "SABOEIRO": 445.0, "SALITRE": 536.0, "SANTA QUITERIA": 223.0, 
+    "SANTANA DO ACARAÚ": 246.0, "SANTANA DO CARIRI": 532.0, "SÃO BENEDITO": 330.0, 
+    "SÃO GONÇALO DO AMARANTE": 60.1, "SÃO JOÃO DO JAGUARIBE": 218.0, "SÃO LUIS DO CURU": 82.3, 
+    "SENADOR POMPEU": 266.0, "SENADOR SÁ": 282.0, "SOBRAL": 245.0, "SOLONÓPOLE": 275.0, 
+    "TABULEIRO DO NORTE": 210.0, "TAMBORIL": 287.0, "TARRAFAS": 436.0, "TAUA": 342.0, 
+    "TEJUÇUOCA": 141.0, "TIANGUA": 331.0, "TRAIRI": 126.0, "TURURU": 111.0, "UBAJARA": 322.0, 
+    "UMARI": 402.0, "UMIRIM": 94.7, "URUBURETAMA": 114.0, "URUOCA": 294.0, "VARJOTA": 262.0, 
+    "VARZEA ALEGRE": 435.0, "VIÇOSA DO CEARA": 362.0
+  };
+
+  // Carrega as opções de municípios no select
+  window.onload = function() {
+    const select = document.getElementById("municipio");
+    Object.keys(municipiosData).sort().forEach(mun => {
+      let option = document.createElement("option");
+      option.value = municipiosData[mun];
+      option.text = mun;
+      select.appendChild(option);
+    });
+  };
+
+  // Formatação para Moeda Brasileira (R$ 1.234,56)
+  function formatarMoeda(valor, casas = 2) {
+    if (isNaN(valor) || valor === null) valor = 0;
+    return "R$ " + valor.toLocaleString('pt-BR', {
+      minimumFractionDigits: casas,
+      maximumFractionDigits: casas
+    });
+  }
+
+  // Formatação para números simples (1.234,56)
+  function formatarNumero(valor, casas = 2) {
+    if (isNaN(valor) || valor === null) valor = 0;
+    return valor.toLocaleString('pt-BR', {
+      minimumFractionDigits: casas,
+      maximumFractionDigits: casas
+    });
+  }
+
+  function calcular() {
+    // 1. KM DESTINO
+    const kmDestino = parseFloat(document.getElementById('municipio').value) || 0;
+    document.getElementById('kmDestino').value = formatarNumero(kmDestino, 1);
+    document.getElementById('distancia').value = formatarNumero(kmDestino, 1);
+
+    // 2. HORAS DE VIAGEM = KM DESTINO / 70 (arredondado para cima, número inteiro)
+    const horasViagem = Math.ceil(kmDestino / 70);
+    document.getElementById('horasViagem').value = horasViagem;
+
+    // 3. LITROS POR KM (IDA) = KM DESTINO / MEDIA DE CONSUMO
+    const mediaConsumo = parseFloat(document.getElementById('mediaConsumo').value) || 0;
+    let litrosKmIda = 0;
+    if (mediaConsumo > 0) {
+      litrosKmIda = kmDestino / mediaConsumo;
+    }
+    document.getElementById('litrosKmIda').value = formatarNumero(litrosKmIda, 2);
+
+    // 4. VALOR DIESEL S-500 = LITROS POR KM x PREÇO DIESEL S-500
+    const precoDiesel = parseFloat(document.getElementById('precoDiesel').value) || 0;
+    const valorDiesel = litrosKmIda * precoDiesel;
+    document.getElementById('valorDiesel').value = formatarMoeda(valorDiesel);
+
+    // 5. ALIMENTAÇÃO = (HORAS DE VIAGEM / 12) * 200.00
+    const alimentacao = (horasViagem / 12) * 200.00;
+    document.getElementById('alimentacao').value = formatarMoeda(alimentacao);
+
+    // 6. GASTOS DA VIAGEM = VALOR DIESEL + ALIMENTAÇÃO + AGENCIAMENTO
+    const agenciamento = parseFloat(document.getElementById('agenciamento').value) || 0;
+    const gastosViagem = valorDiesel + alimentacao + agenciamento;
+    document.getElementById('gastosViagem').value = formatarMoeda(gastosViagem);
+
+    // 7. OPERAÇÃO DE TRANSPORTE
+    const custoCaminhao = parseFloat(document.getElementById('custoCaminhao').value) || 0;
+    
+    // CCD = DISTANCIA x CUSTOS DO SEU CAMINHÃO(KM/L RODADO)
+    const ccd = kmDestino * custoCaminhao;
+    document.getElementById('ccd').value = formatarMoeda(ccd, 2);
+
+    // 8. VALOR DE IDA = CCD + CC
+    const cc = parseFloat(document.getElementById('cc').value) || 0;
+    const valorIda = ccd + cc;
+    document.getElementById('valorIda').value = formatarMoeda(valorIda, 2);
+
+    // 9. TOTAL DO FRETE
+    // VALOR DO FRETE = VALOR DE IDA + ALIMENTAÇÃO + AGENCIAMENTO (Arredondado para cima/inteiro)
+    const valorFreteExato = valorIda + alimentacao + agenciamento;
+    const valorFreteArredondado = Math.ceil(valorFreteExato);
+    document.getElementById('valorFrete').value = formatarMoeda(valorFreteArredondado, 2);
+
+    // PREÇO POR KM RODADO(IDA) = VALOR DO FRETE / DISTANCIA (3 casas decimais)
+    let precoKmIda = 0;
+    if (kmDestino > 0) {
+      precoKmIda = valorFreteArredondado / kmDestino;
+    }
+    document.getElementById('precoKmIda').value = formatarMoeda(precoKmIda, 3);
+
+    // 10. PROPRIETÁRIO
+    // CAMINHÃO = VALOR DO FRETE - GASTOS DA VIAGEM
+    const caminhaoExato = valorFreteArredondado - gastosViagem;
+    const caminhaoArredondado = Math.ceil(caminhaoExato);
+    document.getElementById('caminhao').value = formatarMoeda(caminhaoArredondado, 2);
+
+    // COMISSÃO = 15% do VALOR DO FRETE
+    const comissaoExata = valorFreteArredondado * 0.15;
+    const comissaoArredondada = Math.ceil(comissaoExata);
+    document.getElementById('comissao').value = formatarMoeda(comissaoArredondada, 2);
+
+    // PROPRIETÁRIO = CAMINHÃO - COMISSÃO
+    const proprietarioExato = caminhaoArredondado - comissaoArredondada;
+    const proprietarioArredondado = Math.ceil(proprietarioExato);
+    document.getElementById('proprietario').value = formatarMoeda(proprietarioArredondado, 2);
+  }
+
+  function limparCampos() {
+    document.getElementById('municipio').value = "0";
+    document.getElementById('mediaConsumo').value = "";
+    document.getElementById('precoDiesel').value = "";
+    document.getElementById('agenciamento').value = "";
+    document.getElementById('custoCaminhao').value = "";
+    document.getElementById('cc').value = "";
+    
+    calcular();
+  }
+</script>
+
+</body>
+</html>
